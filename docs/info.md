@@ -2,6 +2,8 @@
 
 A USB CDC to UART bridge, based on [tinyfpga_bx_usbserial](https://github.com/davidthings/tinyfpga_bx_usbserial).
 
+This was originally put together by Uri Shaked as: https://github.com/urish/tt-usbcdc-device
+
 ## How to test
 
 1. Connect `usb_p` and `usb_n` pins to D+ / D- USB pins either through 68 ohm resistors or directly (the resistors are recommended, but not mandatory).

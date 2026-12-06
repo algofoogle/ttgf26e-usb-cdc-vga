@@ -14,9 +14,9 @@ module demo_mode #(
     input  wire       clk,
     input  wire       rst_n,
     input  wire       enable,
-    input  wire       ready,
-    output reg  [7:0] data,
-    output reg        valid
+    input  wire       ready_i,
+    output reg  [7:0] data_o,
+    output reg        valid_o
 );
 
   localparam MSG_LEN = 15;
@@ -52,11 +52,11 @@ module demo_mode #(
       timer    <= 0;
       char_idx <= 0;
       sending  <= 0;
-      data     <= 0;
-      valid    <= 0;
+      data_o   <= 0;
+      valid_o  <= 0;
     end else if (sending) begin
-      if (valid && ready) begin
-        valid <= 0;
+      if (valid_o && ready_i) begin
+        valid_o <= 0;
         if (char_idx == MSG_LEN - 1) begin
           sending  <= 0;
           char_idx <= 0;
@@ -64,12 +64,12 @@ module demo_mode #(
         end else begin
           char_idx <= char_idx + 1;
         end
-      end else if (!valid) begin
-        data  <= msg_char(char_idx);
-        valid <= 1;
+      end else if (!valid_o) begin
+        data_o <= msg_char(char_idx);
+        valid_o <= 1;
       end
     end else begin
-      valid <= 0;
+      valid_o <= 0;
       if (timer == WAIT_CYCLES - 1) begin
         sending <= 1;
       end else begin

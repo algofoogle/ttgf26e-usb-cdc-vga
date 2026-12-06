@@ -1,21 +1,21 @@
 # Tiny Tapeout project information
 project:
-  title:        "USB CDC (Serial) Device"      # Project title
-  author:       "Uri Shaked"      # Your name
-  discord:      "urish"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "USB to UART bridge, 115200 baud rate"      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     48000000       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "USB CDC (Serial) Device"
+  author:       "algofoogle (Anton Maurovic)"
+  discord:      "algofoogle"
+  description:  "USB to UART bridge, 115200 baud rate (forked from Uri Shaked's design)"
+  language:     "Verilog"
+  clock_hz:     48000000
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_urish_usb_cdc"
+  top_module:  "tt_um_algofoogle_urish_usb_cdc"
 
   # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
   source_files:
-    - "tt_um_usb_cdc.v"
+    - "tt_um_algofoogle_urish_usb_cdc.v"
     - "uart_rx.v"
     - "uart_tx.v"
     - "demo_mode.v"

@@ -1,10 +1,55 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# USB CDC (Serial) for Tiny Tapeout
+# Anton's variant of Uri's USB CDC (Serial) for Tiny Tapeout
 
 A simple wrapper around [tinyfpga_bx_usbserial](https://github.com/davidthings/tinyfpga_bx_usbserial), implementing a USB CDC serial port on Tiny Tapeout.
 
+This was forked from: https://github.com/urish/tt-usbcdc-device -- specifically the [ttgf0p3](https://github.com/urish/tt-usbcdc-device/tree/ttgf0p3) branch.
+
 - [Read the documentation for project](docs/info.md)
+
+
+## Cloning this repo
+
+Note that this repo uses a git submodule, so be sure to clone this repo with submodule recursion:
+
+```bash
+git clone --recurse-submodules \
+    git@github.com:algofoogle/urish-tt-usbcdc-device.git
+    # OR: https://github.com/algofoogle/urish-tt-usbcdc-device
+```
+
+## Local hardening
+
+See https://tinytapeout.com/guides/local-hardening/ but note that there are differences/enhancements which means that I normally do it like this:
+
+### Setup
+
+```bash
+cd urish-tt-usbcdc-device # Make sure you're in this repo first, then...
+git clone https://github.com/TinyTapeout/tt-support-tools tt
+source ./env-ttgf26d.sh # This is basically equivalent to:
+# mkdir ~/ttsetup@ttgf26d
+# python3 -m venv ~/ttsetup@ttgf26d/venv
+# source ~/ttsetup@ttgf26d/venv/bin/activate
+# export PDK_ROOT=~/ttsetup@ttgf26d/pdk
+# export PDK=gf180mcuD
+# export LIBRELANE_TAG=3.1.0.dev8
+#NOTE: Check that your prompt includes this, or similar: (ttgf26d)
+pip install -r tt/requirements.txt
+pip install librelane==$LIBRELANE_TAG
+```
+
+### Hardening
+
+You can just use the usual [Tiny Tapeout local hardening](https://tinytapeout.com/guides/local-hardening/) approach if you like, but I prefer to be able to run multiple hardens and keep the results of each, and even run many in parallel. To help with that, I've got a couple of helpers that you can run like this (from the root of the repo):
+
+```bash
+src/make_tt_config.sh src/config-try-123 # Creates src/config-try-123.json that combines src/config.json with other TT defaults.
+src/harden-wrapper.sh src/config-try-123.json # Creates runs/config-try-123/ and populates it with LibreLane run data during the harden.
+```
+
+
 
 ## What is Tiny Tapeout?
 
@@ -12,18 +57,6 @@ Tiny Tapeout is an educational project that aims to make it easier and cheaper t
 
 To learn more and get started, visit https://tinytapeout.com.
 
-## Set up your Verilog project
-
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
-
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
 
 ## Resources
 
@@ -32,13 +65,3 @@ The GitHub action will automatically build the ASIC files using [LibreLane](http
 - [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
 - [Join the community](https://tinytapeout.com/discord)
 - [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
