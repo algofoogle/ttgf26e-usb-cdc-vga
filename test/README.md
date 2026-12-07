@@ -1,36 +1,55 @@
-# Sample testbench for a Tiny Tapeout project
+# USB CDC demo smoke test
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+This [cocotb](https://docs.cocotb.org/en/stable/)-based testbench was written by ChatGPT to implement a minimal USB host that exercises this USB CDC peripheral implementation.
 
-## Setting up
+When running an RTL simulation, you can either run this as-is (in which case it is VERY slow) or run it with a reduced delay between transmissions so you can get coverage much faster.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+For more information on TT testing, check the [website](https://tinytapeout.com/hdl/testing/).
 
-## How to run
+## RTL test
 
-To run the RTL simulation:
+For the "authentic" version, run this and come back after an hour or so (i.e. more than 48,000,000 clock pulses)...?
 
 ```sh
 make -B
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
+For the much faster version, you can do (say):
 
 ```sh
-make -B GATES=yes
+USB_TIMING=fast USB_POLLS=100 DEMO_WAIT_CYCLES=960000 make -B
 ```
 
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
+This contrives our testbench USB host timing to be much faster than normal, polls only up to 100 times (100ms) for a transmission, and reduces the delay before transmission from 48M (1 sec) to 960k (20ms).
+
+## GL test
+
+To prepare gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+
+Then, you can run a gate-level simulation test like this:
 
 ```sh
-make -B FST=
+GATES=yes make -B
 ```
 
-This will generate `tb.vcd` instead of `tb.fst`.
+You can't speed this up much; `USB_TIMING=fast` will improve the initial USB enumeration, but `DEMO_WAIT_CYCLES` has no effect so it still has to simulate the entire duration of a 1-second delay (assuming you hardened with the defaults).
+
+
+## Waveform dumping
+
+Waveform dumping is off by default to avoid huge files.
+Enable it with `make -B PLUSARGS=+waves` (or `COCOTB_PLUSARGS=+waves`).
+
+
+## How does the test work?
+
+The test models full-speed D+/D- through the TT input/output/enable pins,
+checks attachment, resets the bus, reads descriptors, sets address 5 and
+configuration 1, then polls bulk IN endpoint 1 for `Tiny Tapeout!\r\n`.
+It checks packet PID, stuffing, CRC16, data toggles and message contents.
+The core advertises no ACM class capabilities, so no line-coding requests
+are needed for this smoke test. SOF spacing is approximate, not compliance-grade.
+
 
 ## How to view the waveform file
 

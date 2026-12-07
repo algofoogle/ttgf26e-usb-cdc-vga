@@ -27,10 +27,9 @@ jobs:
         uses: TinyTapeout/tt-gds-action/precheck@ttgf26d
 
   gl_test:
+    if: false # gl_test is DISABLED at this time because it would take far too long.
     needs: gds
     runs-on: ubuntu-24.04
-    # We don't have a testbench for this project yet.
-    if: false
     steps:
       - name: checkout repo
         uses: actions/checkout@v6

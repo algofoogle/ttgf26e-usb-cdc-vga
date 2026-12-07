@@ -23,8 +23,10 @@ PROJECT_SOURCES = \
 ifneq ($(GATES),yes)
 
 # RTL simulation:
+DEMO_WAIT_CYCLES ?= 48000000
 SIM_BUILD				= sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+COMPILE_ARGS += -Ptb.DEMO_WAIT_CYCLES=$(DEMO_WAIT_CYCLES)
 
 else
 
@@ -45,6 +47,7 @@ endif
 
 # Allow sharing configuration between design and testbench via `include`:
 COMPILE_ARGS 		+= -I$(SRC_DIR)
+COMPILE_ARGS += -g2012
 
 # Include the testbench sources:
 VERILOG_SOURCES += $(PWD)/tb.v

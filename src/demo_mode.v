@@ -9,7 +9,8 @@
 `default_nettype none
 
 module demo_mode #(
-    parameter CLK_HZ = 48_000_000
+    parameter CLK_HZ = 48_000_000,
+    parameter WAIT_CYCLES = 48_000_000 // When equal to CLK_HZ, the pause between demo transmissions is 1s.
 ) (
     input  wire       clk,
     input  wire       rst_n,
@@ -20,7 +21,6 @@ module demo_mode #(
 );
 
   localparam MSG_LEN = 15;
-  localparam WAIT_CYCLES = CLK_HZ;
 
   reg [$clog2(WAIT_CYCLES)-1:0] timer;
   reg [3:0] char_idx;
@@ -41,8 +41,8 @@ module demo_mode #(
       4'd10: msg_char = "u";
       4'd11: msg_char = "t";
       4'd12: msg_char = "!";
-      4'd13: msg_char = "\r";
-      4'd14: msg_char = "\n";
+      4'd13: msg_char = 8'h0D; // CR: "\r";
+      4'd14: msg_char = 8'h0A; // LF: "\n";
       default: msg_char = 0;
     endcase
   endfunction

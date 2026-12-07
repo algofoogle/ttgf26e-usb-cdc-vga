@@ -10,7 +10,9 @@
 
 localparam BIT_SAMPLES = 'd4;
 
-module tt_um_algofoogle_urish_usb_cdc (
+module tt_um_algofoogle_urish_usb_cdc #(
+  parameter DEMO_WAIT_CYCLES = 48_000_000 // This can be overridden for speeding up RTL sims.
+) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -53,20 +55,21 @@ module tt_um_algofoogle_urish_usb_cdc (
   wire       usb_in_valid = demo_enable ? demo_valid  : uart_rx_valid;
   wire       uart_rx_read = demo_enable ? 1'b0 : usb_in_ready;
 `else
-  wire       demo_enable = 1;
+  wire       demo_enable = 1'b1;
   wire [7:0] usb_in_data  = demo_data;
   wire       usb_in_valid = demo_valid;
 `endif//UART_EN
 
   demo_mode #(
-      .CLK_HZ(48_000_000)
+      .CLK_HZ       (48_000_000),
+      .WAIT_CYCLES  (DEMO_WAIT_CYCLES)
   ) u_demo (
-      .clk      (clk),
-      .rst_n    (rst_n),
-      .enable   (demo_enable),
-      .ready_i  (usb_in_ready), // Tells our demo module when our USB module is ready for its data.
-      .data_o   (demo_data),    // Data out from the demo module => into the USB module.
-      .valid_o  (demo_valid)    // Goes high when demo_data is valid => into the USB module.
+      .clk          (clk),
+      .rst_n        (rst_n),
+      .enable       (demo_enable),
+      .ready_i      (usb_in_ready), // Tells our demo module when our USB module is ready for its data.
+      .data_o       (demo_data),    // Data out from the demo module => into the USB module.
+      .valid_o      (demo_valid)    // Goes high when demo_data is valid => into the USB module.
   );
 
 `ifdef UART_EN
@@ -117,7 +120,7 @@ module tt_um_algofoogle_urish_usb_cdc (
       .out_data_o   (uart_tx_byte),
       .out_valid_o  (uart_tx_en),
 `else
-      .out_ready_i  (1), // Just pretend we're always ready: Any data we receive is dropped anyway.
+      .out_ready_i  (1'b1), // Just pretend we're always ready: Any data we receive is dropped anyway.
       .out_data_o   (), // Data received from USB host is ignored if we don't have UART enabled.
       .out_valid_o  (),
 `endif//UART_EN
