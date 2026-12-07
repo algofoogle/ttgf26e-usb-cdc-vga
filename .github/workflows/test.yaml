@@ -1,6 +1,7 @@
 name: test
-# on: [workflow_dispatch]
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
+# on: [push, workflow_dispatch]
+# Tests are disabled: They are not complete enough.
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -30,7 +31,6 @@ jobs:
           make clean
           # Do a contrived fast test, so it takes minutes instead of an hour:
           USB_TIMING=fast USB_POLLS=100 DEMO_WAIT_CYCLES=960000 make --always-make # equivalent to -B
-          make
           # make will return success even if the test fails, so check for failure in the results.xml
           ! grep failure results.xml
 

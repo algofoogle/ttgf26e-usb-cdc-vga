@@ -98,7 +98,7 @@ async def test_demo(dut):
     assert configuration == b'\x01', f'USB configuration not committed: {configuration!r}'
     assert int(dut.uo_out.value) & 128, 'Not configured (uo_out[7] low)'
     log.info('USB enumeration passed')
-    expected = b'Tiny Tapeout!\r\n'
+    expected = b'Anton Maurovic\r\n'
     received = b''
     toggle = DATA0
     dots = 0

@@ -1,23 +1,19 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Anton's variant of Uri's USB CDC (Serial) for Tiny Tapeout
+# Minimal USB-to-VGA driver example for Tiny Tapeout
 
-A simple wrapper around [tinyfpga_bx_usbserial](https://github.com/davidthings/tinyfpga_bx_usbserial), implementing a USB CDC serial port on Tiny Tapeout.
+This implements a USB CDC (Serial) device that you can plug into a host PC, connect to with a terminal program, and send data to so that it updates the position of a "cursor" on an attached VGA display.
 
-This was forked from: https://github.com/urish/tt-usbcdc-device -- specifically the [ttgf0p3](https://github.com/urish/tt-usbcdc-device/tree/ttgf0p3) branch.
+This is based on Uri Shaked's USB CDC (Serial) project for Tiny Tapeout: https://github.com/urish/tt-usbcdc-dev which in turn is a simple wrapper around [tinyfpga_bx_usbserial](https://github.com/davidthings/tinyfpga_bx_usbserial).
 
 - [Read the documentation for project](docs/info.md)
 
+![VGA monitor driven by updates over USB-CDC](./docs/monitor-with-usb.jpg)
 
 ## Cloning this repo
 
-Note that this repo uses a git submodule, so be sure to clone this repo with submodule recursion:
+Note that this repo uses a git submodule, so be sure to clone this repo with submodule recursion.
 
-```bash
-git clone --recurse-submodules \
-    git@github.com:algofoogle/urish-tt-usbcdc-device.git
-    # OR: https://github.com/algofoogle/urish-tt-usbcdc-device
-```
 
 ## Local hardening
 
@@ -26,7 +22,7 @@ See https://tinytapeout.com/guides/local-hardening/ but note that there are diff
 ### Setup
 
 ```bash
-cd urish-tt-usbcdc-device # Make sure you're in this repo first, then...
+# !!FIRST!! make sure you're in this repo, then...
 git clone https://github.com/TinyTapeout/tt-support-tools tt
 source ./env-ttgf26d.sh # This is basically equivalent to:
 # mkdir ~/ttsetup@ttgf26d
