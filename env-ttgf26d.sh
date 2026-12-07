@@ -6,7 +6,7 @@ ABORTING as ./tt/ does not exist yet.
 See the tt-support-tools step of: https://tinytapeout.com/guides/local-hardening/
 Typically, you'd do:
 1. git clone https://github.com/TinyTapeout/tt-support-tools tt
-2. Source this script to create/activate a common venv (in ~/ttsetup@...): source $0
+2. Source this script to create/activate a common venv (in ~/ttsetup@...): source ./env-ttgf26d.sh
 3. pip install -r tt/requirements.txt
 4. pip install librelane==\$LIBRELANE_TAG
 NOTE: You can read the contents of this script for some of that, e.g. the VENV part.

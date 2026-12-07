@@ -1,17 +1,21 @@
 `default_nettype none
-`timescale 1ns / 1ps
+`timescale 1ns / 10fs
+
+`define DUMP_VCD
 
 /* This testbench just instantiates the module and makes some convenient wires
    that can be driven / tested by the cocotb test.py.
 */
 module tb ();
 
+`ifdef DUMP_VCD
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
   initial begin
     $dumpfile("tb.fst");
     $dumpvars(0, tb);
     #1;
   end
+`endif
 
   // Wire up the inputs and outputs:
   reg clk;
@@ -27,7 +31,7 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  tt_um_urish_usb_cdc user_project (
+  tt_um_algofoogle_urish_usb_cdc user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST

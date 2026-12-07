@@ -6,15 +6,19 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = tt_um_usb_cdc.v uart_rx.v uart_tx.v demo_mode.v \
-                  usb_cdc/usb_cdc/bulk_endp.v \
-                  usb_cdc/usb_cdc/ctrl_endp.v \
-                  usb_cdc/usb_cdc/in_fifo.v \
-                  usb_cdc/usb_cdc/out_fifo.v \
-                  usb_cdc/usb_cdc/phy_rx.v \
-                  usb_cdc/usb_cdc/phy_tx.v \
-                  usb_cdc/usb_cdc/sie.v \
-                  usb_cdc/usb_cdc/usb_cdc.v
+PROJECT_SOURCES = \
+    tt_um_algofoogle_urish_usb_cdc.v \
+    uart_rx.v \
+    uart_tx.v \
+    demo_mode.v \
+    usb_cdc/usb_cdc/bulk_endp.v \
+    usb_cdc/usb_cdc/ctrl_endp.v \
+    usb_cdc/usb_cdc/in_fifo.v \
+    usb_cdc/usb_cdc/out_fifo.v \
+    usb_cdc/usb_cdc/phy_rx.v \
+    usb_cdc/usb_cdc/phy_tx.v \
+    usb_cdc/usb_cdc/sie.v \
+    usb_cdc/usb_cdc/usb_cdc.v
 
 ifneq ($(GATES),yes)
 
